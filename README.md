@@ -2,7 +2,7 @@
 
 ![Version](https://img.shields.io/badge/version-v0.4.11--rev1.2.17--s64-blue)
 ![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-green)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Mobile%20(roadmap)-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.10%2B-yellow)
 ![PyQt6](https://img.shields.io/badge/GUI-PyQt6-purple)
 ![Status](https://img.shields.io/badge/status-homologação-orange)
@@ -110,7 +110,7 @@ A interface evoluiu significativamente desde a primeira versão:
 
 ## 🐛 Bugs Identificados (v0.4.11-rev1.2.17)
 
-A tabela abaixo documenta os bugs conhecidos nesta versão:
+A tabela abaixo documenta os bugs conhecidos nesta versão (issues no GitHub: [BUG-001 … BUG-006](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/issues?q=is%3Aissue+label%3Atype%3Abug)):
 
 | # | Bug | Imagem | Status |
 |---|-----|--------|--------|
@@ -123,6 +123,40 @@ A tabela abaixo documenta os bugs conhecidos nesta versão:
 | 7 | Versionamento travado na atualização | ![bug_07](docs/bugs/bug_07.png) | 🔴 Aberto |
 
 ---
+
+
+---
+
+## 📱 Visão Mobile (Roadmap)
+
+Além do desktop (Windows, Linux e macOS), o **AI Code Assistant** tem visão de app **Android** e **iOS**, com a mesma proposta: editor, terminal, Richie AI e BotForge Studio no bolso.
+
+### Mockups de homologação
+
+| Plataforma | Editor | BotForge Studio |
+|------------|--------|-----------------|
+| **Android** (Material 3) | ![Android Editor](interface%20screenshots/mobile/mobile_android_editor.png) | ![Android BotForge](interface%20screenshots/mobile/mobile_android_botforge.png) |
+| **iOS** (Apple HIG) | ![iOS Editor](interface%20screenshots/mobile/mobile_ios_editor.png) | ![iOS BotForge](interface%20screenshots/mobile/mobile_ios_botforge.png) |
+
+### O que entra no mobile
+
+| Recurso | Android | iOS |
+|---------|---------|-----|
+| Editor multi-aba (Python, JS, Lua, …) | ✅ planejado | ✅ planejado |
+| Terminal embutido | ✅ planejado | ✅ planejado |
+| Richie AI (analisar / chat) | ✅ planejado | ✅ planejado |
+| BotForge Studio (nós + canvas) | ✅ planejado | ✅ planejado |
+| Bottom nav: Editor · Arquivos · Bots · Extensões · Config | ✅ | ✅ |
+| **Bridge QR** (teste Windows/Mac ↔ iPhone) | — | ✅ planejado |
+
+### Bridge QR (iOS + Mac)
+
+No desktop (Windows ou Mac), gerar um **QR Code** de sessão de teste; no iPhone/iPad (ou outro Mac) escanear e abrir o mesmo projeto/bot em homologação — útil para QA sem depender só de TestFlight a cada build.
+
+Issues de acompanhamento:
+- [FEAT-013: App mobile Android](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/issues/31)
+- [FEAT-014: App mobile iOS + bridge QR](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/issues/32)
+
 
 ## 📦 Estrutura do Projeto
 
