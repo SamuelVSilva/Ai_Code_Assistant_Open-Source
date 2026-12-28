@@ -1,0 +1,16 @@
+AI Code Assistant - macOS (Portavel Leve)
+Versao: v0.4.11-rev1.2.17-s64-271226
+
+COMO EXECUTAR:
+  - Modo .app (compilado): abra AI_Code_Assistant_v0.4.11.app
+  - Modo portavel (leve): clique duas vezes em Abrir_AI_Code_Assistant.command
+
+Se o macOS exibir aviso de seguranca na primeira abertura:
+  Clique com o botao direito no arquivo -> Abrir -> Abrir.
+
+RECURSOS INCLUIDOS:
+  - config/            Configuracoes e dados da Richie AI
+  - docs/              Documentacao do projeto
+  - models/            Modelos personalizados
+  - templates-modelos/ Templates de IA
+  - VERSION.txt        Identificacao da build e revisao
