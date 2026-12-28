@@ -24,6 +24,13 @@ from datetime import datetime
 
 # AI Integration - Novos componentes otimizados
 from ..core import AIManager, TokenOptimizer, CustomAIManager, TrainingManager
+from ..core.platform_utils import (
+    get_cd_command,
+    get_default_shell,
+    get_default_shell_list,
+    get_executable_suffix,
+    get_open_path_command,
+)
 from .dialogs import CreateAIDialog, ManageAIDialog, TrainingDialog
 
 # Pygments for syntax highlighting
@@ -53,7 +60,7 @@ def markdown_to_html(text):
     text = re.sub(r'\*(.+?)\*', r'<i>\1</i>', text)
     
     # Código inline `texto`
-    text = re.sub(r'`([^`]+)`', r'<code style="background:#2d333b; padding:1px 4px; border-radius:3px; font-family:Consolas;">\1</code>', text)
+    text = re.sub(r'`([^`]+)`', r'<code style="background:#2d333b; padding:1px 4px; border-radius:3px; font-family:Menlo, Monaco, Consolas, monospace;">\1</code>', text)
     
     # Listas com bullet •
     text = re.sub(r'^[•\-\*] (.+)$', r'&nbsp;&nbsp;• \1', text, flags=re.MULTILINE)
@@ -127,21 +134,16 @@ class ExecutionThread(QThread):
                 stderr=subprocess.STDOUT,
                 shell=True,
                 env=env,
-                bufsize=0
+                bufsize=-1
             )
-            buffer = bytearray()
             while True:
-                char = process.stdout.read(1)
-                if not char and process.poll() is not None:
-                    if buffer:
-                        self.output_ready.emit(buffer.decode('utf-8', errors='replace'))
-                    break
-                if char:
-                    buffer.extend(char)
-                    if char in (b'\n', b'\r') or len(buffer) > 100:
-                        self.output_ready.emit(buffer.decode('utf-8', errors='replace'))
-                        buffer.clear()
-                        
+                chunk = process.stdout.readline()
+                if not chunk:
+                    if process.poll() is not None:
+                        break
+                    continue
+                self.output_ready.emit(chunk.decode('utf-8', errors='replace'))
+
             process.wait()
             self.finished_execution.emit(process.returncode)
         except Exception as e:
@@ -354,7 +356,11 @@ class ChatHistoryPanel(QWidget):
             QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppDataLocation) or tempfile.gettempdir(),
             "ai_code_assistant", "chat_sessions"
         )
-        os.makedirs(self._sessions_dir, exist_ok=True)
+        try:
+            os.makedirs(self._sessions_dir, exist_ok=True)
+        except OSError:
+            self._sessions_dir = os.path.join(tempfile.gettempdir(), "ai_code_assistant", "chat_sessions")
+            os.makedirs(self._sessions_dir, exist_ok=True)
         
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -557,9 +563,10 @@ class InteractiveTerminalWidget(QWidget):
         
         self.output = QTextEdit()
         self.output.setStyleSheet(
-            "background-color: #0d1117; color: #58a6ff; font-family: 'Consolas'; "
+            "background-color: #0d1117; color: #58a6ff; font-family: 'Menlo', 'Monaco', 'Consolas', monospace; "
             "font-size: 13px; padding: 10px; border: none;"
         )
+        self.output.document().setMaximumBlockCount(3000)
         self.output.setPlaceholderText("Terminal Pronto. Pressione F5 para executar o script atual.")
         self.output.setReadOnly(False)
         layout.addWidget(self.output)
@@ -567,7 +574,7 @@ class InteractiveTerminalWidget(QWidget):
         self.process = None
         self._script_process = None
         self.current_cwd = os.getcwd()
-        self._active_shell = "cmd"
+        self._active_shell = get_default_shell()
         self._input_start_pos = 0
         self._waiting_input = False
         self.last_thread = None
@@ -579,10 +586,12 @@ class InteractiveTerminalWidget(QWidget):
             "cmd": "cmd",
             "powershell": "powershell",
             "bash": "bash",
+            "zsh": "zsh",
+            "sh": "sh",
             "node": "node",
             "python": "python"
         }
-        self._active_shell = shell_map.get(shell_name.lower(), "cmd")
+        self._active_shell = shell_map.get(shell_name.lower(), get_default_shell())
 
     def get_shell_command(self):
         if sys.platform == "win32":
@@ -596,10 +605,12 @@ class InteractiveTerminalWidget(QWidget):
         else:
             shell_map = {
                 "cmd": "/bin/sh",
+                "sh": "/bin/sh",
+                "zsh": "/bin/zsh",
                 "powershell": "pwsh",
                 "bash": "/bin/bash",
                 "node": "node",
-                "python": "python3"
+                "python": sys.executable if not getattr(sys, "frozen", False) else "python3"
             }
         return shell_map.get(self._active_shell, "cmd.exe" if sys.platform == "win32" else "/bin/sh")
 
@@ -693,14 +704,18 @@ class InteractiveTerminalWidget(QWidget):
             elif self._active_shell == "powershell":
                 self._script_process.startCommand(f"powershell.exe -Command {cmd}")
             elif self._active_shell == "bash":
-                self._script_process.startCommand(f"bash.exe -c \"{cmd}\"")
+                self._script_process.start("bash.exe", ["-c", cmd])
             else:
                 self._script_process.startCommand(cmd)
         else:
-            if self._active_shell in ("bash", "cmd"):
-                self._script_process.startCommand(f"/bin/bash -c \"{cmd}\"")
+            if self._active_shell == "zsh" and os.path.exists("/bin/zsh"):
+                self._script_process.start("/bin/zsh", ["-c", cmd])
+            elif self._active_shell in ("bash", "cmd") and os.path.exists("/bin/bash"):
+                self._script_process.start("/bin/bash", ["-c", cmd])
+            elif self._active_shell in ("sh", "cmd", "bash", "zsh"):
+                self._script_process.start("/bin/sh", ["-c", cmd])
             elif self._active_shell == "powershell":
-                self._script_process.startCommand(f"pwsh -Command {cmd}")
+                self._script_process.start("pwsh", ["-Command", cmd])
             else:
                 self._script_process.startCommand(cmd)
         
@@ -821,6 +836,7 @@ class MainWindowV3(QMainWindow):
         self._chat_collapsed = False
         self._richie_active = False
         self._tab_original_content = {}
+        self._project_root = None
         
         # Histórico de sessões de chat
         self._current_session_id = None
@@ -839,7 +855,7 @@ class MainWindowV3(QMainWindow):
         self.setStyleSheet("""
             QMainWindow {
                 background-color: #0d1117; color: #c9d1d9;
-                font-family: 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+                font-family: -apple-system, 'SF Pro Text', 'Segoe UI', 'Inter', 'Roboto', sans-serif;
             }
             QSplitter::handle { background-color: #30363d; width: 1px; }
             QScrollBar:vertical { background: #0d1117; width: 10px; border: none; }
@@ -853,7 +869,7 @@ class MainWindowV3(QMainWindow):
             QTabBar::tab {
                 background: #161b22; color: #8b949e; padding: 8px 20px;
                 border-right: 1px solid #21262d; margin-right: 1px;
-                font-family: 'Segoe UI', sans-serif; font-size: 12px;
+                font-family: -apple-system, 'SF Pro Text', 'Segoe UI', sans-serif; font-size: 12px;
             }
             QTabBar::tab:selected {
                 background: #1c2128; color: #f0f6fc;
@@ -976,20 +992,15 @@ class MainWindowV3(QMainWindow):
         btn_refresh.setToolTip("Atualizar")
         btn_refresh.setStyleSheet("color: #c9d1d9; background: transparent; border: none;")
         btn_refresh.setCursor(Qt.CursorShape.PointingHandCursor)
-        btn_refresh.clicked.connect(lambda: self.file_model.setRootPath(self.file_model.rootPath()))
+        btn_refresh.clicked.connect(self._refresh_explorer)
         eh_layout.addWidget(btn_refresh)
         
         exp_layout.addWidget(exp_header)
         
+        # Explorer inicia vazio ate o usuario abrir um projeto (economia de RAM e CPU)
         self.file_tree = QTreeView()
         self.file_model = QFileSystemModel()
-        docs_path = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DocumentsLocation)
-        if not docs_path: docs_path = QDir.rootPath()
-        self.file_model.setRootPath(docs_path)
-        self.file_tree.setModel(self.file_model)
-        self.file_tree.setRootIndex(self.file_model.index(docs_path))
         self.file_tree.setHeaderHidden(True)
-        for i in range(1, 4): self.file_tree.setColumnHidden(i, True)
         self.file_tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.file_tree.customContextMenuRequested.connect(self.show_context_menu)
         self.file_tree.doubleClicked.connect(self.open_file)
@@ -1097,13 +1108,14 @@ class MainWindowV3(QMainWindow):
         th_layout.addWidget(QLabel("TERMINAL", styleSheet="font-weight:bold; color:#3fb950;"))
         
         self.term_combo = QComboBox()
-        self.term_combo.addItems(["cmd", "powershell", "bash", "node", "python"])
+        default_shells = get_default_shell_list()
+        self.term_combo.addItems(default_shells)
         self.term_combo.setFixedWidth(110)
         self.term_combo.setStyleSheet("background-color: #21262d; color: #c9d1d9; border: 1px solid #30363d;")
         self.term_combo.currentTextChanged.connect(self._on_shell_changed)
         th_layout.addWidget(self.term_combo)
         
-        self.shell_indicator = QLabel("● cmd")
+        self.shell_indicator = QLabel(f"● {default_shells[0]}")
         self.shell_indicator.setStyleSheet("color: #3fb950; font-size: 11px; margin-left: 8px;")
         th_layout.addWidget(self.shell_indicator)
         
@@ -1297,12 +1309,28 @@ class MainWindowV3(QMainWindow):
     # === OPEN FOLDER (CORRIGIDO) ===
     # ==========================================
 
+    def _set_project_root(self, folder_path: str):
+        """Anexa o modelo de arquivos e define a pasta do projeto sob demanda."""
+        if not folder_path:
+            return
+        self._project_root = folder_path
+        if self.file_tree.model() is not self.file_model:
+            self.file_tree.setModel(self.file_model)
+            for i in range(1, 4):
+                self.file_tree.setColumnHidden(i, True)
+        self.file_model.setRootPath(folder_path)
+        self.file_tree.setRootIndex(self.file_model.index(folder_path))
+        self.terminal_widget.current_cwd = folder_path
+
+    def _refresh_explorer(self):
+        if self._project_root:
+            self.file_model.setRootPath(self._project_root)
+
     def open_folder(self):
         """Abre um diálogo para selecionar uma pasta e atualiza o Explorer."""
         d = QFileDialog.getExistingDirectory(self, "Abrir Projeto")
         if d:
-            self.file_model.setRootPath(d)
-            self.file_tree.setRootIndex(self.file_model.index(d))
+            self._set_project_root(d)
             self.status.showMessage(f"Projeto aberto: {d}", 3000)
 
     # ==========================================
@@ -1398,7 +1426,9 @@ class MainWindowV3(QMainWindow):
             if initial in self._provider_map:
                 self.ai_manager.set_active_provider(self._provider_map[initial])
             stats = self.ai_manager.get_stats()
-            if stats['available_providers']:
+            if not self.ai_manager.enable_providers:
+                self.status.showMessage("IA: Modo teste visual (provedores externos desativados)", 5000)
+            elif stats['available_providers']:
                 self.status.showMessage(f"IA: {', '.join(stats['available_providers'])} disponiveis", 5000)
             else:
                 self.status.showMessage("IA: Configure API keys em providers.yaml", 5000)
@@ -1951,6 +1981,10 @@ class MainWindowV3(QMainWindow):
 
     def show_context_menu(self, pos):
         index = self.file_tree.indexAt(pos)
+        path = self.file_model.filePath(index) if index.isValid() else self._project_root
+        if not path:
+            self.status.showMessage("Abra uma pasta de projeto primeiro.", 3000)
+            return
         menu = QMenu()
         new_file = menu.addAction("➕ Novo Arquivo")
         new_folder = menu.addAction("📁 Nova Pasta")
@@ -1958,7 +1992,6 @@ class MainWindowV3(QMainWindow):
         rename = menu.addAction("✏ Renomear")
         delete = menu.addAction("🗑 Excluir")
         action = menu.exec(self.file_tree.viewport().mapToGlobal(pos))
-        path = self.file_model.filePath(index) if index.isValid() else self.file_model.rootPath()
         if os.path.isfile(path): parent_dir = os.path.dirname(path)
         else: parent_dir = path
         if action == new_file:
@@ -2354,8 +2387,8 @@ class MainWindowV3(QMainWindow):
     def open_project(self):
         d = QFileDialog.getExistingDirectory(self, "Selecionar Projeto")
         if d:
-            self.file_model.setRootPath(d)
-            self.file_tree.setRootIndex(self.file_model.index(d))
+            self._set_project_root(d)
+            self.status.showMessage(f"Projeto aberto: {d}", 3000)
 
     # ==========================================
     # === KEY PRESS ===
@@ -2388,7 +2421,7 @@ class MainWindowV3(QMainWindow):
             except Exception as e:
                 QMessageBox.critical(self, "Erro", f"Erro ao salvar arquivo:\n{e}")
                 return
-        base_dir = self.file_model.rootPath()
+        base_dir = self._project_root or os.getcwd()
         path, _ = QFileDialog.getSaveFileName(self, "Salvar Arquivo", os.path.join(base_dir, current_title.replace('*', '')))
         if path:
             try:
@@ -2408,7 +2441,10 @@ class MainWindowV3(QMainWindow):
     # ==========================================
 
     def _explorer_new_file(self):
-        root_path = self.file_model.rootPath()
+        root_path = self._project_root
+        if not root_path:
+            QMessageBox.information(self, "Novo Arquivo", "Abra uma pasta de projeto primeiro.")
+            return
         text, ok = QInputDialog.getText(self, "Novo Arquivo", "Nome do Arquivo (com extensão):")
         if ok and text:
             file_path = os.path.join(root_path, text)
@@ -2418,7 +2454,10 @@ class MainWindowV3(QMainWindow):
                 QMessageBox.warning(self, "Erro", f"Não foi possível criar o arquivo:\n{e}")
 
     def _explorer_new_folder(self):
-        root_path = self.file_model.rootPath()
+        root_path = self._project_root
+        if not root_path:
+            QMessageBox.information(self, "Nova Pasta", "Abra uma pasta de projeto primeiro.")
+            return
         text, ok = QInputDialog.getText(self, "Nova Pasta", "Nome da Pasta:")
         if ok and text:
             folder_path = os.path.join(root_path, text)
@@ -2632,32 +2671,32 @@ class MainWindowV3(QMainWindow):
         elif ext == 'js':
             cmd = f'node "{temp_file}"'
         elif ext == 'html':
-            cmd = f'"{sys.executable}" -c "import os; os.startfile(r\'{temp_file}\')"'
+            cmd = get_open_path_command(temp_file)
         elif ext == 'css':
-            cmd = f'"{sys.executable}" -c "import os; os.startfile(r\'{temp_file}\')"'
+            cmd = get_open_path_command(temp_file)
         elif ext == 'gd':
             cmd = f'godot --headless --script "{temp_file}"'
         elif ext == 'lua':
             cmd = f'lua "{temp_file}"'
         elif base_cmd == 'g++':
             import uuid
-            exe_path = os.path.join(tempfile.gettempdir(), f"{safe_name}_{uuid.uuid4().hex[:6]}.exe")
+            exe_path = os.path.join(tempfile.gettempdir(), f"{safe_name}_{uuid.uuid4().hex[:6]}{get_executable_suffix()}")
             cmd = f'g++ "{temp_file}" -o "{exe_path}" && "{exe_path}"'
         elif ext == 'java':
             temp_dir = tempfile.gettempdir()
-            cmd = f'cd /d "{temp_dir}" && java "{safe_name}.java"'
+            cmd = f'{get_cd_command(temp_dir)} && java "{safe_name}.java"'
         elif ext == 'cs':
             cb_dir = os.path.join(tempfile.gettempdir(), f"cs_ai_{safe_name}")
             os.makedirs(cb_dir, exist_ok=True)
             with open(os.path.join(cb_dir, "Program.cs"), 'w', encoding='utf-8') as f: f.write(code)
             with open(os.path.join(cb_dir, "temp.csproj"), 'w', encoding='utf-8') as f: 
                 f.write('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup></Project>')
-            cmd = f'cd /d "{cb_dir}" && dotnet run'
+            cmd = f'{get_cd_command(cb_dir)} && dotnet run'
         elif base_cmd == 'go':
             cmd = f'go run "{temp_file}"'
         elif base_cmd == 'rustc':
             import uuid
-            exe_path = os.path.join(tempfile.gettempdir(), f"{safe_name}_{uuid.uuid4().hex[:6]}.exe")
+            exe_path = os.path.join(tempfile.gettempdir(), f"{safe_name}_{uuid.uuid4().hex[:6]}{get_executable_suffix()}")
             cmd = f'rustc "{temp_file}" -o "{exe_path}" && "{exe_path}"'
         else:
             cmd = f'{runner} "{temp_file}"'
@@ -2697,14 +2736,15 @@ class MainWindowV3(QMainWindow):
     def _check_startup_dependencies(self):
         import shutil
         results = []
+        preview_tools = ["cmd"] if sys.platform == "win32" else (["open"] if sys.platform == "darwin" else ["xdg-open"])
         deps = [
             ("Python", ["python", "python3", "py"], True),
             ("Node.js (JS)", ["node"], True),
             ("Java (JDK)", ["java", "javac"], True),
             ("Lua", ["lua", "lua54", "lua53"], True),
             ("C# (.NET)", ["dotnet", "csc"], True),
-            ("HTML Preview", ["cmd"], True),
-            ("CSS Preview", ["cmd"], True),
+            ("HTML Preview", preview_tools, True),
+            ("CSS Preview", preview_tools, True),
             ("Git", ["git"], False),
             ("npm", ["npm"], False),
             ("C/C++ (g++)", ["g++", "gcc"], False),
@@ -2721,11 +2761,14 @@ class MainWindowV3(QMainWindow):
         total = len(deps)
         for name, executables, required in deps:
             path_found = None
-            for exe in executables:
-                p = shutil.which(exe)
-                if p:
-                    path_found = p
-                    break
+            if name == "Python" and not getattr(sys, "frozen", False) and os.path.exists(sys.executable):
+                path_found = sys.executable
+            else:
+                for exe in executables:
+                    p = shutil.which(exe)
+                    if p:
+                        path_found = p
+                        break
             if path_found:
                 results.append(f"  ✅ {name}: {path_found}")
                 found += 1
