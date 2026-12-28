@@ -5,7 +5,7 @@ title Build AI Code Assistant v0.4.11 - Windows
 
 echo ===============================================================
 echo    AI Code Assistant - Build para Windows
-echo    Versao: v0.4.11-rev1.2.17-s64-060526 ^| homologacao
+echo    Versao: v0.4.11-rev1.2.3-220426 ^| homologacao
 echo    Developer: @S.V.S - Try Technology
 echo ===============================================================
 echo.
@@ -17,11 +17,11 @@ for /d %%D in (build_windows_v*) do (
 REM Definir variaveis de versao limpas
 set VERSION=0.4.11
 set REV=1.2.17-s64
-set BUILD_DATE=060526
+set BUILD_DATE=271226
 set APP_NAME=AI_Code_Assistant
-set OUTPUT_DIR=build_windows_v%VERSION%_%RANDOM%
+set OUTPUT_DIR=Windows\build_windows_v%VERSION%-rev%REV%
 
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo Diretorio: %cd%
 echo.
 
@@ -126,6 +126,7 @@ REM Executar build com todos os imports necessarios
     --hidden-import=certifi ^
     --hidden-import=idna ^
     --hidden-import=src.core ^
+    --hidden-import=src.core.platform_utils ^
     --hidden-import=src.core.richie_ai ^
     --hidden-import=src.core.ai_manager ^
     --hidden-import=src.core.custom_ai_manager ^
@@ -133,7 +134,6 @@ REM Executar build com todos os imports necessarios
     --hidden-import=src.core.token_optimizer ^
     --hidden-import=src.core.response_cache ^
     --hidden-import=src.core.project_manager ^
-    --hidden-import=src.core.json_flow_engine ^
     --hidden-import=src.gui ^
     --hidden-import=src.gui.main_window ^
     --hidden-import=src.gui.dialogs ^
