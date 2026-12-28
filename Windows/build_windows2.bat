@@ -5,7 +5,7 @@ title Build AI Code Assistant v0.4.11 - Windows
 
 echo ===============================================================
 echo    AI Code Assistant - Build para Windows
-echo    Versao: v0.4.11-rev1.2.3-220426 ^| homologacao
+echo    Versao: v0.4.11-rev1.2.17-s64-271226 ^| homologacao
 echo    Developer: @S.V.S - Try Technology
 echo ===============================================================
 echo.
@@ -56,6 +56,12 @@ echo [2/8] Verificando e instalando dependencias...
 %PY_BUILD% -m pip install -r requirements.txt pyinstaller --quiet
 if %errorlevel% neq 0 (
     echo [AVISO] Algumas dependencias podem nao ter sido instaladas.
+)
+REM Remover pacote obsoleto 'pathlib' (backport incompativel com PyInstaller no Python 3.4+)
+%PY_BUILD% -m pip show pathlib >nul 2>&1
+if %errorlevel% equ 0 (
+    echo [AVISO] Removendo pacote obsoleto 'pathlib' ^(incompativel com PyInstaller^)...
+    %PY_BUILD% -m pip uninstall -y pathlib --quiet
 )
 REM Verificacao explicita de dependencias criticas
 %PY_BUILD% -c "import PyQt6; import requests; print('[OK] PyQt6 e requests verificados')"
@@ -184,8 +190,8 @@ if exist "%OUTPUT_DIR%\%APP_NAME%_v%VERSION%.exe" (
     echo [OK] Pasta templates-modelos criada para persistencia de IAs.
     
     
-    REM Criar arquivo de versao
-    echo v%VERSION%-rev%REV%-%BUILD_DATE% | homologacao > %OUTPUT_DIR%\VERSION.txt
+    REM Criar arquivo de versao ( ^| evita interpretacao do pipe no CMD )
+    echo v%VERSION%-rev%REV%-%BUILD_DATE% ^| homologacao > %OUTPUT_DIR%\VERSION.txt
     
     echo [8/8] Finalizacao.
     echo.
