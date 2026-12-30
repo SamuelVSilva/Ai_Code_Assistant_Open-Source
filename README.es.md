@@ -1,0 +1,285 @@
+# 🤖 AI Code Assistant — Open Source
+
+<p align="center">
+  <a href="README.md">🇧🇷 Português (BR)</a>
+  &nbsp;·&nbsp;
+  <a href="README.en.md">🇺🇸 English</a>
+  &nbsp;·&nbsp;
+  <a href="README.es.md"><strong>🇪🇸 Español</strong></a>
+</p>
+
+---
+
+![Version](https://img.shields.io/badge/version-v0.4.11--rev1.2.17--s64-blue)
+![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-green)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Mobile%20(roadmap)-lightgrey)
+![Python](https://img.shields.io/badge/python-3.10%2B-yellow)
+![PyQt6](https://img.shields.io/badge/GUI-PyQt6-purple)
+![Status](https://img.shields.io/badge/status-homologación-orange)
+
+> **IDE inteligente con IA nativa integrada** — Editor de código profesional con asistente de IA (Richie AI), terminal interactivo, BotForge Studio visual y soporte a múltiples proveedores de IA.
+
+---
+
+## 📋 Sobre el Proyecto
+
+**AI Code Assistant** es un IDE de escritorio completo desarrollado en Python + PyQt6, diseñado para integrar inteligencia artificial directamente en el flujo de trabajo del desarrollador.
+
+### ✨ Funcionalidades Principales
+
+| Recurso | Descripción |
+|---------|-------------|
+| 🤖 **Richie AI** | IA nativa offline con chat funcional, NLP y detección de intenciones |
+| 🧠 **BotForge Studio** | Editor visual de flujos de IA (nodos y conexiones) estilo n8n |
+| 🖥️ **Terminal Interactivo** | ComboBox con bash/cmd/powershell/node/python |
+| 📋 **Sesiones de Chat** | Historial persistente con múltiples conversaciones |
+| 🔐 **Permisos** | Sistema de aprobación para acciones en la máquina |
+| 📊 **Planes de Acción** | Richie propone planes antes de ejecutar acciones |
+| 🧩 **Tienda de Extensiones** | Instalación de lenguajes con benchmarks |
+| 💾 **Modificaciones** | Indicador * de cambios no guardados |
+| 🔍 **Startup Check** | Verificación automática de 18+ lenguajes |
+| 🌐 **Multi-Provider** | Soporte a OpenAI, Anthropic, DeepSeek, Groq |
+| 🎨 **Syntax Highlighting** | Resaltado de código con Pygments |
+| 📁 **Explorer** | Explorador de archivos integrado |
+
+---
+
+## 🖥️ Demo Windows
+
+<p align="center">
+  <img src="interface screenshots/interface_v0.4.11-1.0.1.png" alt="AI Code Assistant v0.4.11 - Windows" width="800"/>
+</p>
+
+### Descarga y ejecución (Windows)
+
+```powershell
+# 1. Clonar el repositorio
+git clone https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source.git
+cd Ai_Code_Assistant_Open-Source
+
+# 2. Crear entorno virtual
+python -m venv .venv
+.venv\Scripts\activate
+
+# 3. Instalar dependencias
+pip install -r requirements.txt
+
+# 4. Ejecutar
+python src/main.py
+
+# O compilar ejecutable:
+cd Windows
+build_windows2.bat
+```
+
+**Binario listo (release):** [build_windows_v0.4.11_27645.zip](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/releases/download/v0.4.11-rev1.2.17-s64-multiplatform/build_windows_v0.4.11_27645.zip)
+
+---
+
+## 🐧 Demo Linux
+
+### Descarga y ejecución (Linux/Ubuntu)
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source.git
+cd Ai_Code_Assistant_Open-Source
+
+# 2. Dependencias del sistema
+sudo apt install python3 python3-pip python3-venv
+
+# 3. Entorno e instalación
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 4. Ejecutar
+python3 src/main.py
+
+# O compilar ejecutable:
+cd Linux
+chmod +x build_linux.sh
+./build_linux.sh
+```
+
+**Binario listo (release):** [AI_Code_Assistant_v0.4.11-rev1.2.17-s64_Linux.zip](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/releases/download/v0.4.11-rev1.2.17-s64-multiplatform/AI_Code_Assistant_v0.4.11-rev1.2.17-s64_Linux.zip)
+
+---
+
+## 🍎 Demo macOS
+
+### Modo portátil (homologación Tahoe)
+
+```bash
+# Extraer el ZIP de la release y luego:
+# 1. Python 3.9+ + pip install PyQt6 requests pyyaml pygments
+# 2. Doble clic en Abrir_AI_Code_Assistant.command
+```
+
+**Paquete portátil:** [macOS portable](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/releases/download/v0.4.11-rev1.2.17-s64-multiplatform/AI_Code_Assistant_v0.4.11-rev1.2.17-s64_macOS_portable.zip)
+
+Build `.app` / DMG: `Mac/build_macos.sh` y `create_installer_mac.sh` (ver [PLANO_REVISAO_MACOS.md](Mac/PLANO_REVISAO_MACOS.md)).
+
+---
+
+## 📸 Evolución Visual
+
+La interfaz ha evolucionado de forma notable desde la primera versión:
+
+| Versión | Screenshot |
+|--------|-----------|
+| **v0.0.2 (Inicial)** | <img src="https://github.com/user-attachments/assets/5e3c8c2e-bf2a-46b2-a5e4-aff6bebcaeeb" width="400" /> |
+| **v0.1.0** | <img src="https://github.com/user-attachments/assets/10c6d3c1-7f83-43af-89f5-703cd30f7b84" width="400" /> |
+| **v0.3.5-alpha** | ![v0.3.5](interface%20screenshots/interface_v0.3.5.png) |
+| **v0.3.6** | ![v0.3.6](interface%20screenshots/interface_v0.3.6.png) |
+| **v0.4.8** | ![v0.4.8](interface%20screenshots/interface_v0.4.8.png) |
+| **v0.4.8-rev22** | ![v0.4.8-rev22](interface%20screenshots/interface_v0.4.8-22.0.9.png) |
+| **v0.4.11 (actual)** | ![v0.4.11](interface%20screenshots/interface_v0.4.11-1.0.1.png) |
+
+---
+
+## 🐛 Bugs Identificados (v0.4.11-rev1.2.17)
+
+Bugs conocidos en esta versión (issues en GitHub: [BUG-001 … BUG-006](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/issues?q=is%3Aissue+label%3Atype%3Abug)):
+
+| # | Bug | Imagen | Estado |
+|---|-----|--------|--------|
+| 1 | Datos persistentes — rastros de modelos en "Tus IAs" | ![bug_01](docs/bugs/bug_01.png) | 🔴 Abierto |
+| 3 | Layout / superposición visual | ![bug_03](docs/bugs/bug_03.png) | 🔴 Abierto |
+| 4 | Comportamiento inconsistente del explorer | ![bug_04](docs/bugs/bug_04.png) | 🔴 Abierto |
+| 5 | Botones de eliminación no funcionan | ![bug_05](docs/bugs/bug_05.png) | 🔴 Abierto |
+| 6 | Redimensionado del campo de input del chat | ![bug_06](docs/bugs/bug_06.png) | 🔴 Abierto |
+| 7 | Versionado bloqueado en la actualización | ![bug_07](docs/bugs/bug_07.png) | 🔴 Abierto |
+
+---
+
+## 📱 Visión Mobile (Roadmap)
+
+Además del escritorio (Windows, Linux y macOS), **AI Code Assistant** apunta a apps **Android** e **iOS** con la misma propuesta: editor, terminal, Richie AI y BotForge Studio en el bolsillo.
+
+### Mockups de homologación
+
+| Plataforma | Editor | BotForge Studio |
+|------------|--------|-----------------|
+| **Android** (Material 3) | ![Android Editor](interface%20screenshots/mobile/mobile_android_editor.png) | ![Android BotForge](interface%20screenshots/mobile/mobile_android_botforge.png) |
+| **iOS** (Apple HIG) | ![iOS Editor](interface%20screenshots/mobile/mobile_ios_editor.png) | ![iOS BotForge](interface%20screenshots/mobile/mobile_ios_botforge.png) |
+
+### Qué entra en mobile
+
+| Recurso | Android | iOS |
+|---------|---------|-----|
+| Editor multi-pestaña (Python, JS, Lua, …) | ✅ planificado | ✅ planificado |
+| Terminal integrado | ✅ planificado | ✅ planificado |
+| Richie AI (analizar / chat) | ✅ planificado | ✅ planificado |
+| BotForge Studio (nodos + canvas) | ✅ planificado | ✅ planificado |
+| Bottom nav: Editor · Archivos · Bots · Extensiones · Config | ✅ | ✅ |
+| **Bridge QR** (prueba Windows/Mac ↔ iPhone) | — | ✅ planificado |
+
+### Bridge QR (iOS + Mac)
+
+En el escritorio (Windows o Mac), generar un **código QR** de sesión de prueba; en el iPhone/iPad (u otro Mac) escanearlo y abrir el mismo proyecto/bot en homologación — útil para QA sin depender solo de TestFlight en cada build.
+
+Issues de seguimiento:
+- [FEAT-013: App mobile Android](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/issues/31)
+- [FEAT-014: App mobile iOS + bridge QR](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/issues/32)
+
+---
+
+## 📦 Estructura del Proyecto
+
+```
+AI_Code_Assistant/
+├── src/
+│   ├── main.py                          # Entry point
+│   ├── core/
+│   │   ├── platform_utils.py            # Paths/shells multiplataforma
+│   │   ├── richie_ai.py                 # Motor IA Richie (NLP offline)
+│   │   ├── json_flow_engine.py          # Motor de ejecución BotForge
+│   │   ├── ai_manager.py                # Gestor de providers
+│   │   ├── custom_ai_manager.py         # CRUD de modelos custom
+│   │   ├── training_manager.py          # Entrenamiento / fine-tuning
+│   │   ├── token_optimizer.py           # Optimización de contexto
+│   │   └── response_cache.py            # Caché de respuestas
+│   ├── gui/
+│   │   ├── main_window.py               # Interfaz principal
+│   │   └── dialogs/
+│   │       ├── create_ai_dialog.py      # BotForge Studio visual
+│   │       ├── extension_store_sidebar.py
+│   │       ├── extension_store_view.py
+│   │       ├── settings_window.py
+│   │       └── training_dialog.py
+│   └── providers/                       # OpenAI, Anthropic, DeepSeek (lazy load)
+├── config/
+│   ├── providers.yaml
+│   └── settings.yaml
+├── templates-modelos/
+├── docs/
+├── Linux/                               # build_linux.sh
+├── Windows/                             # build_windows2.bat
+├── Mac/                                 # build_macos.sh + revisión Tahoe
+├── iniciar_mac.py                       # Launcher ligero macOS
+├── Abrir_AI_Code_Assistant.command
+├── create_installer_mac.sh
+├── requirements.txt
+├── LICENSE                              # CC BY-NC 4.0
+├── README.md                            # Português (BR)
+├── README.en.md                         # English
+└── README.es.md                         # Español
+```
+
+---
+
+## 📊 Versión Actual
+
+| Campo | Valor |
+|-------|-------|
+| **Versión** | `v0.4.11-rev1.2.17-s64` |
+| **Build Date** | `06/05/2026` |
+| **Entorno** | `homologación` |
+| **Richie AI** | `Rev 1.2.11-Gemini` |
+| **Python** | `3.10+` |
+| **GUI** | `PyQt6` |
+
+---
+
+## 🛠️ Requisitos
+
+```txt
+PyQt6>=6.5.0
+requests>=2.31.0
+openai>=1.0.0
+anthropic>=0.18.0
+pyyaml>=6.0
+watchdog>=3.0.0
+pygments>=2.17.0
+tiktoken>=0.5.0
+aiofiles>=23.0.0
+```
+
+---
+
+## 👨‍💻 Desarrollador
+
+**Samuel V. Silva** (@S.V.S)  
+**Try Technology**
+
+- GitHub: [@SamuelVSilva](https://github.com/SamuelVSilva)
+
+---
+
+## 📜 Licencia
+
+Este proyecto está licenciado bajo **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**.
+
+- ✅ **Permitido**: Uso personal, educativo y distribución gratuita
+- ✅ **Permitido**: Comercialización de bots/IAs creados en la plataforma BotForge
+- ❌ **Prohibido**: Venta o redistribución comercial del software en sí
+- ❌ **Prohibido**: Comercialización del modelo nativo Richie AI
+
+Consulta el archivo [LICENSE](LICENSE) para los detalles completos.
+
+---
+
+<p align="center">
+  <sub>© 2026 Samuel V. Silva (@S.V.S) — Try Technology. Todos los derechos reservados.</sub>
+</p>
