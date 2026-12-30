@@ -122,6 +122,93 @@ Build `.app` / DMG: `Mac/build_macos.sh` y `create_installer_mac.sh` (ver [PLANO
 
 ---
 
+
+## 🖼️ Pantallas de la interfaz (versión actual)
+
+Documentación visual de la UI en la línea **v0.4.11** (homologación). La barra lateral izquierda concentra la navegación principal.
+
+### Sidebar — iconos de navegación
+
+| Icono | Área | Estado |
+|-------|------|--------|
+| 📁 **Carpeta** | Explorer — carpetas del local activo; clic colapsa/expande el panel | ✅ Activo |
+| 🧩 **Rompecabezas** | Extensiones — lenguajes, frameworks e instalación de recursos | ✅ Activo |
+| 💬 **Globo** | Listado de conversaciones (navegar / nueva conversación) | 🔮 Futuro |
+| 🐞 **Mariquita** | Debug y rastreo automático de problemas en archivos | 🔮 Futuro |
+| ⚗️ **Ampolla** | Investigación y aislamiento de pruebas | 🔮 Futuro |
+| 🤖 **Robot** | Elección de modelo y ajustes del modelo | 🔮 Futuro |
+| ⚙️ **Engranaje** | Atajo a **Configuración** (mismo flujo del botón superior) | ✅ Activo |
+
+### Ventana principal y Acerca de
+
+<p align="center">
+  <img src="interface%20screenshots/ui/01_main_window.png" alt="Ventana principal" width="800"/>
+</p>
+
+*Pantalla inicial al abrir la app: Explorer, editor multi-pestaña, terminal integrado y panel Richie.*
+
+<p align="center">
+  <img src="interface%20screenshots/ui/02_about_dialog.png" alt="Diálogo Acerca de" width="700"/>
+</p>
+
+*Botón **Sobre** (barra superior): versión, desarrollador y novedades de la revisión.*
+
+### Chat Richie — permisos y creación de archivos
+
+Cuando la demanda requiere grabar o ejecutar algo en la máquina, Richie pide confirmación (Guardar / Visualizar / Descartar):
+
+| Chat con permiso | Creación de archivo en el editor |
+|------------------|----------------------------------|
+| ![Chat permiso](interface%20screenshots/ui/03_chat_permission.png) | ![Crear archivo](interface%20screenshots/ui/04_chat_create_file.png) |
+
+### Extensiones (icono rompecabezas)
+
+Tienda y atajos de lenguajes para Hello World e instalación de runtimes:
+
+| Lista rápida de lenguajes | Tienda de extensiones |
+|---------------------------|------------------------|
+| ![Lenguajes](interface%20screenshots/ui/05_ext_languages.png) | ![Tienda](interface%20screenshots/ui/06_ext_store_list.png) |
+
+| Instalación en progreso | Instalado con éxito |
+|-------------------------|---------------------|
+| ![Instalando](interface%20screenshots/ui/07_ext_installing.png) | ![Éxito](interface%20screenshots/ui/08_ext_installed_success.png) |
+
+### Configuración
+
+Se abre con el botón **Configurações** (arriba) o el **engranaje** de la sidebar. Pestañas: **Opciones · Herramientas · Atajos · Tus IAs · Conexiones IA (Proveedores)**.
+
+#### Tus IAs — gestión de modelos
+
+| Lista de modelos | Confirmación de eliminación |
+|------------------|------------------------------|
+| ![Tus IAs](interface%20screenshots/ui/09_settings_suas_ias.png) | ![Eliminar](interface%20screenshots/ui/10_settings_delete_confirm.png) |
+
+#### BotForge — importación y versionado
+
+| Importación JSON exitosa | Repositorio de versiones |
+|--------------------------|---------------------------|
+| ![Import OK](interface%20screenshots/ui/11_botforge_import_ok.png) | ![Versiones](interface%20screenshots/ui/12_botforge_versions.png) |
+
+#### BotForge Studio — ramas neurales y nodes
+
+<p align="center">
+  <img src="interface%20screenshots/ui/13_botforge_neural_grid.png" alt="Grid de ramas neurales" width="800"/>
+</p>
+
+*Canvas visual con ramas (Principal, Análisis, Ejecución, Lingüístico, etc.) y conexiones entre nodes.*
+
+| Configuración de node | Generar código | Menú añadir node |
+|-----------------------|----------------|------------------|
+| ![Node](interface%20screenshots/ui/14_botforge_node_config.png) | ![Generar](interface%20screenshots/ui/15_botforge_node_generate.png) | ![Menú](interface%20screenshots/ui/16_botforge_add_node_menu.png) |
+
+#### Node NLP — intenciones y multilingüe
+
+| Rutas de intención | Multilingüe (pt_BR / en_US / es_ES) | Prompt de sistema |
+|--------------------|--------------------------------------|-------------------|
+| ![NLP intents](interface%20screenshots/ui/17_nlp_node_intents.png) | ![Multilang](interface%20screenshots/ui/18_nlp_multilang_routes.png) | ![Prompt](interface%20screenshots/ui/19_nlp_system_prompt.png) |
+
+---
+
 ## 📸 Evolución Visual
 
 La interfaz ha evolucionado de forma notable desde la primera versión:
