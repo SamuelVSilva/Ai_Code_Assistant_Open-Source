@@ -1099,11 +1099,9 @@ class RichieAI:
     """
 
     def __init__(self):
-        # Diretório de persistência
-        if getattr(sys, 'frozen', False):
-            self.base_dir = Path(sys.executable).parent
-        else:
-            self.base_dir = Path(__file__).parent.parent.parent
+        # Diretório de persistência (multiplataforma, incluindo .app no macOS)
+        from .platform_utils import get_app_base_dir
+        self.base_dir = get_app_base_dir()
 
         self.data_dir = self.base_dir / "config" / "richie"
         self.data_dir.mkdir(parents=True, exist_ok=True)

@@ -166,14 +166,9 @@ class CustomAIManager:
 
     @staticmethod
     def _get_app_dir():
-        """Retorna o diretório real da aplicação (funciona em dev e em exe compilado)"""
-        import sys
-        if getattr(sys, 'frozen', False):
-            # Compilado com PyInstaller: usar diretório onde o .exe está
-            return Path(sys.executable).parent
-        else:
-            # Modo desenvolvimento: usar raiz do projeto (src/../..)
-            return Path(__file__).parent.parent.parent
+        """Retorna o diretório real da aplicação (funciona em dev, exe e .app macOS)"""
+        from .platform_utils import get_app_base_dir
+        return get_app_base_dir()
 
     def __init__(self, storage_dir: str = None):
         app_dir = self._get_app_dir()

@@ -14,11 +14,9 @@ class InstalledLibsManager:
     """Gerencia o registro persistente de extensões e bibliotecas instaladas"""
     
     def __init__(self):
-        # Resolver caminho de persistência
-        if getattr(sys, 'frozen', False):
-            base_dir = os.path.dirname(sys.executable)
-        else:
-            base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        # Resolver caminho de persistência (multiplataforma, incluindo .app no macOS)
+        from ...core.platform_utils import get_app_base_dir
+        base_dir = str(get_app_base_dir())
         
         self.config_dir = os.path.join(base_dir, "config")
         os.makedirs(self.config_dir, exist_ok=True)

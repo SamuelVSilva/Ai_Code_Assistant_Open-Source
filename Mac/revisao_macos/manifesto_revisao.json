@@ -1,0 +1,106 @@
+{
+  "version": "0.4.11",
+  "revision": "1.2.17-s64",
+  "date": "2026-12-27",
+  "mode": "test_light_visual_providers",
+  "mac_build_dir": "Mac/build_macos_v0.4.11-rev1.2.17-s64",
+  "mac_pointer_dir": "Mac/revisao_macos",
+  "created": [
+    {
+      "path": "src/core/platform_utils.py",
+      "scope": ["windows", "linux", "macos"],
+      "purpose": "Helpers multiplataforma (.app path, shells, cd, open/xdg-open/startfile, exe suffix, env visual mode)"
+    },
+    {
+      "path": "iniciar_mac.py",
+      "scope": ["macos", "linux", "windows"],
+      "purpose": "Launcher Python leve com AICA_DISABLE_PROVIDERS=1 e foco em baixa RAM"
+    },
+    {
+      "path": "Abrir_AI_Code_Assistant.command",
+      "scope": ["macos"],
+      "purpose": "Launcher de duplo clique no Finder para iniciar o app via Python nativo"
+    },
+    {
+      "path": "Mac/PLANO_REVISAO_MACOS.md",
+      "scope": ["macos", "docs"],
+      "purpose": "Documentacao tecnica de revisao para time e IAs"
+    },
+    {
+      "path": "Mac/revisao_macos/APONTAMENTOS.md",
+      "scope": ["macos", "docs"],
+      "purpose": "Indice rapido dos arquivos criados e revisados"
+    },
+    {
+      "path": "Mac/revisao_macos/manifesto_revisao.json",
+      "scope": ["macos", "docs"],
+      "purpose": "Manifesto estruturado para rastreio automatizado"
+    }
+  ],
+  "modified": [
+    {
+      "path": "src/providers/__init__.py",
+      "scope": ["windows", "linux", "macos"],
+      "purpose": "Lazy import dos providers (openai, anthropic, deepseek)"
+    },
+    {
+      "path": "src/core/ai_manager.py",
+      "scope": ["windows", "linux", "macos"],
+      "purpose": "Respeita enable_providers / AICA_DISABLE_PROVIDERS=1 (modo teste visual)"
+    },
+    {
+      "path": "src/core/response_cache.py",
+      "scope": ["windows", "linux", "macos"],
+      "purpose": "Carregamento de cache sob demanda (preload=False por padrao)"
+    },
+    {
+      "path": "src/core/richie_ai.py",
+      "scope": ["windows", "linux", "macos"],
+      "purpose": "Usa get_app_base_dir() para compatibilidade com .app macOS"
+    },
+    {
+      "path": "src/core/custom_ai_manager.py",
+      "scope": ["windows", "linux", "macos"],
+      "purpose": "Usa get_app_base_dir() para compatibilidade com .app macOS"
+    },
+    {
+      "path": "src/gui/dialogs/extension_store_view.py",
+      "scope": ["windows", "linux", "macos"],
+      "purpose": "Usa get_app_base_dir() para compatibilidade com .app macOS"
+    },
+    {
+      "path": "src/gui/main_window.py",
+      "scope": ["windows", "linux", "macos"],
+      "purpose": "Explorer vazio no boot, shells por SO, fix escaping QProcess, runner F5 multiplataforma, limite de 3000 blocos no terminal, leitura por linha e fallback de fontes"
+    },
+    {
+      "path": "Mac/build_macos.sh",
+      "scope": ["macos"],
+      "purpose": "Saida em Mac/build_macos_v0.4.11-rev1.2.17-s64, uso de .venv_mac, modo --onedir .app, exclusao de SDKs pesados"
+    },
+    {
+      "path": "Linux/build_linux.sh",
+      "scope": ["linux"],
+      "purpose": "Saida em Linux/build_linux_v0.4.11-rev1.2.17-s64 e hidden-import src.core.platform_utils"
+    },
+    {
+      "path": "Windows/build_windows2.bat",
+      "scope": ["windows"],
+      "purpose": "Revisao v0.4.11-rev1.2.17-s64, cd para raiz do projeto, saida em Windows/build_windows_v0.4.11-rev1.2.17-s64 e hidden-import src.core.platform_utils"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-27",
+      "summary": "Adicionado script create_installer_mac.sh (espelho de CREATE_INSTALLER.BAT e build.sh/create_installer.sh) e pasta Mac/installer_macos_v0.4.11-rev1.2.17-s64/",
+      "added_files": [
+        "create_installer_mac.sh"
+      ],
+      "output_dirs": [
+        "Mac/build_macos_v0.4.11-rev1.2.17-s64",
+        "Mac/installer_macos_v0.4.11-rev1.2.17-s64"
+      ],
+      "modes": ["app_dmg", "portable_zip", "zip_only"]
+    }
+  ]
+}

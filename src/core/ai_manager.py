@@ -10,17 +10,22 @@ import os
 
 from .token_optimizer import TokenOptimizer
 from .response_cache import ResponseCache
+from .platform_utils import providers_disabled_by_env
 from ..providers import get_provider, BaseAIProvider
 
 class AIManager:
     """Gerenciador central de provedores de IA com otimizacao automatica"""
 
-    def __init__(self, config_path: str = None):
+    def __init__(self, config_path: str = None, enable_providers: bool = None):
         self.providers: Dict[str, BaseAIProvider] = {}
         self.active_provider: str = None
         self.optimizer: TokenOptimizer = None
         self.cache: ResponseCache = None
         self.config: Dict = {}
+        if enable_providers is None:
+            self.enable_providers = not providers_disabled_by_env()
+        else:
+            self.enable_providers = enable_providers
 
         # Carregar configuracao
         if config_path:
@@ -64,7 +69,10 @@ class AIManager:
                 max_entries=cache_config.get('max_entries', 1000)
             )
 
-        # Inicializar providers
+        # Inicializar providers (desativado no modo de teste visual para economizar RAM)
+        if not self.enable_providers:
+            return
+
         providers_config = self.config.get('providers', {})
         for name, pconfig in providers_config.items():
             if pconfig.get('enabled', False):

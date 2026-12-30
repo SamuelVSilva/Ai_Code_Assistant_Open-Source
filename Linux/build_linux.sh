@@ -1,12 +1,12 @@
 #!/bin/bash
 # Script de Build do AI Code Assistant para Linux
-# Versao: v0.4.11-rev1.2.17-s64-060526 | homologacao
+# Versao: v0.4.11-rev1.2.3-220426 | homologacao
 
 VERSION="0.4.11"
-BUILD_DATE="060526"
+BUILD_DATE="271226"
 APP_NAME="AI_Code_Assistant"
-OUTPUT_DIR="AI_C_A-v0.4.11-rev1.2.17-s64_linux"
 REV="1.2.17-s64"
+OUTPUT_DIR="Linux/build_linux_v${VERSION}-rev${REV}"
 
 # Cores
 RED='\033[0;31m'
@@ -94,6 +94,7 @@ python3 -m PyInstaller \
     --hidden-import=idna \
     --hidden-import=aiofiles \
     --hidden-import=src.core \
+    --hidden-import=src.core.platform_utils \
     --hidden-import=src.core.richie_ai \
     --hidden-import=src.core.ai_manager \
     --hidden-import=src.core.custom_ai_manager \
@@ -101,7 +102,6 @@ python3 -m PyInstaller \
     --hidden-import=src.core.token_optimizer \
     --hidden-import=src.core.response_cache \
     --hidden-import=src.core.project_manager \
-    --hidden-import=src.core.json_flow_engine \
     --hidden-import=src.gui \
     --hidden-import=src.gui.main_window \
     --hidden-import=src.gui.dialogs \

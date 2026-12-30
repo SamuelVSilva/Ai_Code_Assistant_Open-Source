@@ -28,7 +28,8 @@ class ResponseCache:
         self,
         cache_dir: str = ".cache/ai_responses",
         ttl_hours: int = 24,
-        max_entries: int = 1000
+        max_entries: int = 1000,
+        preload: bool = False
     ):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -36,7 +37,8 @@ class ResponseCache:
         self.max_entries = max_entries
         self.memory_cache: Dict[str, CacheEntry] = {}
         self.lock = threading.Lock()
-        self._load_cache()
+        if preload:
+            self._load_cache()
 
     def _get_hash(self, text: str) -> str:
         """Gera hash do texto"""
