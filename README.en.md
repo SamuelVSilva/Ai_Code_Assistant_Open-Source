@@ -121,6 +121,93 @@ chmod +x build_linux.sh
 
 ---
 
+
+## 🖼️ Interface screens (current version)
+
+Visual documentation of the UI on the **v0.4.11** line (homologation). The left sidebar holds the main navigation.
+
+### Sidebar — navigation icons
+
+| Icon | Area | Status |
+|------|------|--------|
+| 📁 **Folder** | Explorer — folders of the active location; click collapses/expands the panel | ✅ Active |
+| 🧩 **Puzzle** | Extensions — languages, frameworks, and resource installation | ✅ Active |
+| 💬 **Chat bubble** | Conversation list (browse / new chat) | 🔮 Future |
+| 🐞 **Ladybug** | Debug and automatic issue tracking in files | 🔮 Future |
+| ⚗️ **Flask** | Research and isolated tests | 🔮 Future |
+| 🤖 **Robot** | Model picker and model settings | 🔮 Future |
+| ⚙️ **Gear** | Shortcut to **Settings** (same as the top button) | ✅ Active |
+
+### Main window and About
+
+<p align="center">
+  <img src="interface%20screenshots/ui/01_main_window.png" alt="Main window" width="800"/>
+</p>
+
+*Startup screen: Explorer, multi-tab editor, integrated terminal, and Richie panel.*
+
+<p align="center">
+  <img src="interface%20screenshots/ui/02_about_dialog.png" alt="About dialog" width="700"/>
+</p>
+
+***About** button (top bar): version, developer, and revision highlights.*
+
+### Richie chat — permissions and file creation
+
+When a request needs to write or run something on the machine, Richie asks for confirmation (Save / Preview / Discard):
+
+| Chat with permission | File created in the editor |
+|----------------------|----------------------------|
+| ![Chat permission](interface%20screenshots/ui/03_chat_permission.png) | ![Create file](interface%20screenshots/ui/04_chat_create_file.png) |
+
+### Extensions (puzzle icon)
+
+Store and language shortcuts for Hello World and runtime installs:
+
+| Quick language list | Extension store |
+|---------------------|-----------------|
+| ![Languages](interface%20screenshots/ui/05_ext_languages.png) | ![Store](interface%20screenshots/ui/06_ext_store_list.png) |
+
+| Install in progress | Installed successfully |
+|---------------------|------------------------|
+| ![Installing](interface%20screenshots/ui/07_ext_installing.png) | ![Success](interface%20screenshots/ui/08_ext_installed_success.png) |
+
+### Settings
+
+Opens from the **Settings** button (top) or the sidebar **gear**. Tabs: **Options · Tools · Shortcuts · Your AIs · AI Connections (Providers)**.
+
+#### Your AIs — model management
+
+| Model list | Delete confirmation |
+|------------|---------------------|
+| ![Your AIs](interface%20screenshots/ui/09_settings_suas_ias.png) | ![Delete](interface%20screenshots/ui/10_settings_delete_confirm.png) |
+
+#### BotForge — import and versioning
+
+| Successful JSON import | Version repository |
+|------------------------|--------------------|
+| ![Import OK](interface%20screenshots/ui/11_botforge_import_ok.png) | ![Versions](interface%20screenshots/ui/12_botforge_versions.png) |
+
+#### BotForge Studio — neural branches and nodes
+
+<p align="center">
+  <img src="interface%20screenshots/ui/13_botforge_neural_grid.png" alt="Neural branch grid" width="800"/>
+</p>
+
+*Visual canvas with branches (Main, Analysis, Execution, Linguistic, etc.) and node connections.*
+
+| Node configuration | Generate code | Add-node menu |
+|--------------------|---------------|---------------|
+| ![Node](interface%20screenshots/ui/14_botforge_node_config.png) | ![Generate](interface%20screenshots/ui/15_botforge_node_generate.png) | ![Menu](interface%20screenshots/ui/16_botforge_add_node_menu.png) |
+
+#### NLP node — intents and multilingual
+
+| Intent routes | Multilingual (pt_BR / en_US / es_ES) | System prompt |
+|---------------|--------------------------------------|---------------|
+| ![NLP intents](interface%20screenshots/ui/17_nlp_node_intents.png) | ![Multilang](interface%20screenshots/ui/18_nlp_multilang_routes.png) | ![Prompt](interface%20screenshots/ui/19_nlp_system_prompt.png) |
+
+---
+
 ## 📸 Visual Evolution
 
 The UI has evolved significantly since the first version:
