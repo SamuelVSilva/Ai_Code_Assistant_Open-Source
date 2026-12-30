@@ -1,5 +1,13 @@
 # 🤖 AI Code Assistant — Open Source
 
+<p align="center">
+  <a href="README.md"><strong>🇧🇷 Português (BR)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="README.en.md">🇺🇸 English</a>
+</p>
+
+---
+
 ![Version](https://img.shields.io/badge/version-v0.4.11--rev1.2.17--s64-blue)
 ![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-green)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Mobile%20(roadmap)-lightgrey)
@@ -62,6 +70,8 @@ cd Windows
 build_windows2.bat
 ```
 
+**Binário pronto (release):** [build_windows_v0.4.11_27645.zip](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/releases/download/v0.4.11-rev1.2.17-s64-multiplatform/build_windows_v0.4.11_27645.zip)
+
 ---
 
 ## 🐧 Demo Linux
@@ -90,6 +100,24 @@ chmod +x build_linux.sh
 ./build_linux.sh
 ```
 
+**Binário pronto (release):** [AI_Code_Assistant_v0.4.11-rev1.2.17-s64_Linux.zip](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/releases/download/v0.4.11-rev1.2.17-s64-multiplatform/AI_Code_Assistant_v0.4.11-rev1.2.17-s64_Linux.zip)
+
+---
+
+## 🍎 Demo macOS
+
+### Modo portátil (homologação Tahoe)
+
+```bash
+# Extrair o ZIP da release e:
+# 1. Python 3.9+ + pip install PyQt6 requests pyyaml pygments
+# 2. Duplo clique em Abrir_AI_Code_Assistant.command
+```
+
+**Pacote portátil:** [macOS portable](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/releases/download/v0.4.11-rev1.2.17-s64-multiplatform/AI_Code_Assistant_v0.4.11-rev1.2.17-s64_macOS_portable.zip)
+
+Build `.app` / DMG: `Mac/build_macos.sh` e `create_installer_mac.sh` (ver [PLANO_REVISAO_MACOS.md](Mac/PLANO_REVISAO_MACOS.md)).
+
 ---
 
 ## 📸 Evolução Visual
@@ -115,15 +143,11 @@ A tabela abaixo documenta os bugs conhecidos nesta versão (issues no GitHub: [B
 | # | Bug | Imagem | Status |
 |---|-----|--------|--------|
 | 1 | Dados persistentes — rastros de modelos na guia "Suas IAs" | ![bug_01](docs/bugs/bug_01.png) | 🔴 Aberto |
-| 2 | Botão lixeira para apagar modelos não funciona corretamente | *(nome de arquivo excedeu limite Windows)* | 🔴 Aberto |
-| 3 | BotForge — modelos múltiplos com mesmo nome nos cards | ![bug_03](docs/bugs/bug_03.png) | 🔴 Aberto |
-| 4 | BotForge — versões inconsistentes (parte 1) | ![bug_04](docs/bugs/bug_04.png) | 🔴 Aberto |
-| 5 | BotForge — edição e exclusão não funcionam | ![bug_05](docs/bugs/bug_05.png) | 🔴 Aberto |
+| 3 | Layout / sobreposição visual | ![bug_03](docs/bugs/bug_03.png) | 🔴 Aberto |
+| 4 | Comportamento inconsistente no explorer | ![bug_04](docs/bugs/bug_04.png) | 🔴 Aberto |
+| 5 | Botões de exclusão não funcionam | ![bug_05](docs/bugs/bug_05.png) | 🔴 Aberto |
 | 6 | Redimensionamento do campo de input do chat | ![bug_06](docs/bugs/bug_06.png) | 🔴 Aberto |
 | 7 | Versionamento travado na atualização | ![bug_07](docs/bugs/bug_07.png) | 🔴 Aberto |
-
----
-
 
 ---
 
@@ -157,6 +181,7 @@ Issues de acompanhamento:
 - [FEAT-013: App mobile Android](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/issues/31)
 - [FEAT-014: App mobile iOS + bridge QR](https://github.com/SamuelVSilva/Ai_Code_Assistant_Open-Source/issues/32)
 
+---
 
 ## 📦 Estrutura do Projeto
 
@@ -165,6 +190,7 @@ AI_Code_Assistant/
 ├── src/
 │   ├── main.py                          # Entry point
 │   ├── core/
+│   │   ├── platform_utils.py            # Paths/shells multiplataforma
 │   │   ├── richie_ai.py                 # Motor IA Richie (offline NLP)
 │   │   ├── json_flow_engine.py          # Motor de execução BotForge
 │   │   ├── ai_manager.py                # Gerenciador de providers
@@ -173,27 +199,29 @@ AI_Code_Assistant/
 │   │   ├── token_optimizer.py           # Otimização de contexto
 │   │   └── response_cache.py            # Cache de respostas
 │   ├── gui/
-│   │   ├── main_window.py               # Interface principal (2787 linhas)
+│   │   ├── main_window.py               # Interface principal
 │   │   └── dialogs/
-│   │       ├── ai_consult.py            # Consulta IA avançada
 │   │       ├── create_ai_dialog.py      # BotForge Studio visual
 │   │       ├── extension_store_sidebar.py
 │   │       ├── extension_store_view.py
 │   │       ├── settings_window.py
 │   │       └── training_dialog.py
-│   └── providers/                       # OpenAI, Anthropic, DeepSeek
+│   └── providers/                       # OpenAI, Anthropic, DeepSeek (lazy load)
 ├── config/
-│   ├── providers.yaml                   # Configuração de providers
-│   └── settings.yaml                    # Configurações gerais
+│   ├── providers.yaml
+│   └── settings.yaml
 ├── templates-modelos/
-│   └── Richie_(Rev_1.2.11-Gemini).json  # Modelo padrão do Richie
-├── docs/                                # Changelogs, tecnologias, bugs
-├── Linux/                               # Build script Linux
-├── Windows/                             # Build script Windows
-├── Mac/                                 # Build script macOS
+├── docs/
+├── Linux/                               # build_linux.sh
+├── Windows/                             # build_windows2.bat
+├── Mac/                                 # build_macos.sh + revisão Tahoe
+├── iniciar_mac.py                       # Launcher leve macOS
+├── Abrir_AI_Code_Assistant.command
+├── create_installer_mac.sh
 ├── requirements.txt
 ├── LICENSE                              # CC BY-NC 4.0
-└── README.md
+├── README.md                            # Português (BR)
+└── README.en.md                         # English
 ```
 
 ---
