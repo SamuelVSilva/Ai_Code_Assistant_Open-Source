@@ -4,10 +4,11 @@
   <a href="README.md"><strong>🇧🇷 Português (BR)</strong></a>
   &nbsp;·&nbsp;
   <a href="README.en.md">🇺🇸 English</a>
+  &nbsp;·&nbsp;
+  <a href="README.es.md">🇪🇸 Español</a>
 </p>
 
 ---
-
 ![Version](https://img.shields.io/badge/version-v0.4.11--rev1.2.17--s64-blue)
 ![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-green)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Mobile%20(roadmap)-lightgrey)
