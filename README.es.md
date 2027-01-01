@@ -318,10 +318,6 @@ AI_Code_Assistant/
 
 ## 📊 Versión Actual & Seguimiento del Proyecto
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
 ### Versión Actual
 
 | Campo | Valor |
@@ -333,25 +329,14 @@ AI_Code_Assistant/
 | **GUI** | `PyQt6` *(piloto Blood en #39 / #33)* |
 | **Entorno** | `homologación` |
 
-</td>
-<td width="50%" valign="top">
-
 ### Seguimiento del Proyecto
 
-| Hito | Fecha |
-|------|-------|
-| **Inicio del proyecto** | **11–14/01/2026** · 08:58 |
-| | Primera IDE funcional (IA Manus): editor, correcciones y opciones de pantalla |
-| **Última actualización general** | **24/06/2026** · 13:22 |
-| | Sprint 41 (en prueba; aún no publicada en GitHub) |
-| **Última actualización de la IDE** | **22/04/2026** · 15:41 |
-| | Revisión del entorno de extensiones y terminal |
-| **Última actualización del Editor de Modelos** | **16/07/2026** · 09:35 |
-| | BotForge Studio: eliminación del panel "Detalles para Nuevo Node" en la pantalla de flujo |
-
-</td>
-</tr>
-</table>
+| Hito | Fecha / detalle |
+|------|-----------------|
+| **Inicio del proyecto** | **11–14/01/2026** · 08:58 — primera IDE funcional (IA Manus): editor, correcciones y opciones de pantalla |
+| **Última actualización general** | **24/06/2026** · 13:22 — Sprint 41 (en prueba; aún no publicada en GitHub) |
+| **Última actualización de la IDE** | **22/04/2026** · 15:41 — revisión del entorno de extensiones y terminal |
+| **Última actualización del Editor de Modelos** | **16/07/2026** · 09:35 — BotForge Studio: eliminación del panel "Detalles para Nuevo Node" en la pantalla de flujo |
 
 > **Nota:** el release en GitHub permanece en `v0.4.11-rev1.2.17-s64`. Los sprints **41** (Telegram en BotForge, flujo conversacional, barra de contexto de archivo, integrations.json) y **42** (evolución Richie v2.0 — intents, memoria de turno, 10 ramas neurales macro) están en homologación local y se documentarán en la próxima publicación.
 
