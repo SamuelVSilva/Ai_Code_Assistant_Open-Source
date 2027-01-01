@@ -314,18 +314,45 @@ AI_Code_Assistant/
 
 ---
 
-## 📊 Current Version
+## 📊 Current Version & Project Tracking
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Current Version
 
 | Field | Value |
 |-------|-------|
-| **Version** | `v0.4.11-rev1.2.17-s64` |
-| **Build Date** | `06/05/2026` |
-| **Environment** | `homologation` |
-| **Richie AI** | `Rev 1.2.11-Gemini` |
+| **Version** | `v0.4.11-rev1.2.17-s64` *(public release)* |
+| **Local homologation** | `v0.4.12-rev1.3.x` → target `v0.5.0` *(sprints 41–42, not on GitHub yet)* |
+| **Richie AI** | `Rev 1.2.11-Gemini` *(local: v1.6.2-rev_2.1.1 → target v1.8.0)* |
 | **Python** | `3.10+` |
-| **GUI** | `PyQt6` |
+| **GUI** | `PyQt6` *(Blood pilot in #39 / #33)* |
+| **Environment** | `homologation` |
 
----
+</td>
+<td width="50%" valign="top">
+
+### Project Tracking
+
+| Milestone | Date |
+|-----------|------|
+| **Project start** | **11–14 Jan 2026** · 08:58 |
+| | First functional IDE (Manus AI): editor, fixes and screen options |
+| **Last general update** | **24 Jun 2026** · 13:22 |
+| | Sprint 41 (in testing; not published to GitHub yet) |
+| **Last IDE update** | **22 Apr 2026** · 15:41 |
+| | Extensions environment and terminal review |
+| **Last Model Editor update** | **16 Jul 2026** · 09:35 |
+| | BotForge Studio: removed "New Node Details" panel from the flow screen |
+
+</td>
+</tr>
+</table>
+
+> **Note:** the GitHub release remains `v0.4.11-rev1.2.17-s64`. Sprints **41** (Telegram in BotForge, conversational flow, file context bar, integrations.json) and **42** (Richie v2.0 — intents, turn memory, 10 macro neural branches) are in local homologation and will be documented on the next publish.
+
 
 ## 🛠️ Requirements
 
